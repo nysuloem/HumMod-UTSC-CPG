@@ -7,11 +7,54 @@ HumMod / Fever Summary
   <wide> 34.0 </wide>
   <title> Fever Regulation </title>
 
+<structurename> HypothalamusFever </structurename>
+
+<actionbutton>
+  <row> 1.4 </row><col> 20.0 </col>
+  <blockname> GiveLPSChallengeNow </blockname>
+  <label> Give LPS Challenge </label>
+</actionbutton>
+
+<showvalue>
+  <row> 2.8 </row><col> 20.0 </col>
+  <name> HypothalamusFever.LPSExposure </name>
+  <format><decimal> 2 </decimal></format>
+  <label> LPS Exposure (ng/kg equivalent) </label>
+</showvalue>
+
+<showvalue>
+  <row> 4.2 </row><col> 20.0 </col>
+  <name> HypothalamusFever.ImmuneResponse </name>
+  <format><decimal> 2 </decimal></format>
+  <label> Immune Response Index </label>
+</showvalue>
+
+<showvalue>
+  <row> 5.6 </row><col> 20.0 </col>
+  <name> HypothalamusFever.ImmuneResponseChange </name>
+  <format><decimal> 4 </decimal></format>
+  <label> Immune Change </label>
+</showvalue>
+
+<showvalue>
+  <row> 8.4 </row><col> 20.0 </col>
+  <name> HypothalamusFever.ChallengeDose </name>
+  <format><decimal> 2 </decimal></format>
+  <label> Challenge Dose </label>
+</showvalue>
+
 <showvalue>
   <row> 1.4 </row><col> 1.0 </col>
   <name> HypothalamusFever.InfectionLevel </name>
   <format><decimal> 0 </decimal></format>
   <label> Infection Level </label>
+</showvalue>
+
+<showvalue>
+  <row> 7.0 </row><col> 20.0 </col>
+  <name> HypothalamusFever.ImmuneResponseStrength </name>
+  <format><decimal> 2 </decimal></format>
+  <label> Immune Strength </label>
 </showvalue>
 
 <showvalue>

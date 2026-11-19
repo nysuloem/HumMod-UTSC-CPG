@@ -8,9 +8,32 @@ Schema : DES V1.0
 
 <variables>
 
+<var><name> ImmuneResponseGain </name></var>
+<var><name> ImmuneResponseLoss </name></var>
+
 <parm>
   <name> InfectionLevel </name>
   <val> 0 </val>
+</parm>
+
+<parm>
+  <name> ChallengeDose </name>
+  <val> 2.0 </val>
+</parm>
+
+<parm>
+  <name> LPSTau </name>
+  <val> 10.7 </val>
+</parm>
+
+<parm>
+  <name> IL6RemovalK </name>
+  <val> 0.022 </val>
+</parm>
+
+<parm>
+  <name> ImmuneResponseStrength </name>
+  <val> 1.0 </val>
 </parm>
 
 <var>
@@ -24,11 +47,16 @@ Schema : DES V1.0
 
 <parm>
   <name> PyrogenTau </name>
-  <val> 60.0 </val>
+  <val> 30.0 </val>
 </parm>
 
 <parm>
   <name> FeverTau </name>
+  <val> 30.0 </val>
+</parm>
+
+<parm>
+  <name> ImmuneActivationTau </name>
   <val> 60.0 </val>
 </parm>
 
@@ -38,6 +66,42 @@ Schema : DES V1.0
 
 
 <equations>
+
+<diffeq>
+  <name> LPSExposure </name>
+  <integralname> LPSExposure </integralname>
+  <initialval> 0.0 </initialval>
+  <dervname> LPSChange </dervname>
+  <errorlim> 0.003 </errorlim>
+</diffeq>
+
+<delay>
+  <name> ImmuneActivationSignal </name>
+  <outputname> ImmuneActivationSignal </outputname>
+  <initialval> 0.0 </initialval>
+  <inputname> TargetImmuneActivation </inputname>
+  <rateconstname> ImmuneActivationK </rateconstname>
+  <dervname> ImmuneActivationDerv </dervname>
+  <errorlim> 0.003 </errorlim>
+</delay>
+
+<delay>
+  <name> ImmuneActivationSignal2 </name>
+  <outputname> ImmuneActivationSignal2 </outputname>
+  <initialval> 0.0 </initialval>
+  <inputname> TargetImmuneActivation2 </inputname>
+  <rateconstname> ImmuneActivation2K </rateconstname>
+  <dervname> ImmuneActivation2Derv </dervname>
+  <errorlim> 0.003 </errorlim>
+</delay>
+
+<diffeq>
+  <name> ImmuneResponse </name>
+  <integralname> ImmuneResponse </integralname>
+  <initialval> 0.0 </initialval>
+  <dervname> ImmuneResponseChange </dervname>
+  <errorlim> 0.003 </errorlim>
+</diffeq>
 
 <delay>
   <name> PyrogenDrive </name>
@@ -103,7 +167,7 @@ Schema : DES V1.0
 
   <point>
     <x> 0.4 </x>
-    <y> 8.0 </y>
+    <y> 10.0 </y>
     <slope> 0 </slope>
   </point>
 
@@ -113,6 +177,15 @@ Schema : DES V1.0
 
 
 <definitions>
+
+<block><name> GiveLPSChallengeNow </name>
+
+  <def>
+    <name> LPSExposure </name>
+    <val> LPSExposure + ChallengeDose </val>
+  </def>
+
+</block>
 
 <block><name> Parms </name>
 
@@ -131,14 +204,45 @@ Schema : DES V1.0
     <val> INVERT ( FeverTau ) </val>
   </def>
 
+  <def>
+  <name> ImmuneActivationK </name>
+  <val> INVERT ( ImmuneActivationTau ) </val>
+</def>
+
+<def>
+  <name> ImmuneActivation2K </name>
+  <val> INVERT ( ImmuneActivationTau ) </val>
+</def>
+
 </block>
 
 
 <block><name> Dervs </name>
 
+<def>
+  <name> LPSChange </name>
+  <val> - LPSExposure / LPSTau </val>
+</def>
+
+<def>
+  <name> ImmuneResponseGain </name>
+  <val> ImmuneResponseStrength * ImmuneActivationSignal2 / LPSTau </val>
+</def>
+
+<def>
+  <name> ImmuneResponseLoss </name>
+  <val> IL6RemovalK * ImmuneResponse </val>
+</def>
+
+<def>
+  <name> ImmuneResponseChange </name>
+  <val> ImmuneResponseGain - ImmuneResponseLoss </val>
+</def>
+
+
   <def>
     <name> TargetPyrogenDrive </name>
-    <val> TargetPyrogenDriveCurve [ InfectionLevel ] </val>
+    <val> ImmuneResponse </val>
   </def>
 
 <def>
@@ -155,6 +259,16 @@ Schema : DES V1.0
     <name> TargetFeverOffset </name>
     <val> TargetFeverOffsetCurve [ PyrogenStimulus ] </val>
   </def>
+
+  <def>
+  <name> TargetImmuneActivation </name>
+  <val> LPSExposure / ChallengeDose </val>
+</def>
+
+<def>
+  <name> TargetImmuneActivation2 </name>
+  <val> ImmuneActivationSignal </val>
+</def>
 
 </block>
 
