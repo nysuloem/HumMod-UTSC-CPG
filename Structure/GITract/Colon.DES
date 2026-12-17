@@ -1,15 +1,17 @@
 
 <!-- Boaz's BIOC32 project-->
 
-<structure><name> Stomach </name>
+<structure><name> Colon </name>
 
 <variables>
 
     <var><name> DietInflowRate </name><val> 0 </val></var>
     <var><name> WaterInflowRate </name><val> 0 </val></var>
+
     <var><name> DietOutflowRate </name><val> 0 </val></var>
     <var><name> WaterOutflowRate </name><val> 0 </val></var>
-    <var><name> StomachVolume </name><val> 0 </val></var>
+
+    <var><name> ColonVolume </name><val> 0 </val></var>
     <var><name> KFood </name><val> 0.02 </val></var>
     <var><name> KWater </name><val> 0.05 </val></var>
 
@@ -20,18 +22,39 @@
 <equations>
 
     <diffeq>
-      <name> DietStomachVolume </name>
-      <integralname> DietStomachVolume </integralname>
+      <name> CarboColonVolume </name>
+      <integralname> CarboColonVolume </integralname>
       <initialval> 0.0 </initialval>
-      <dervname> dDietStomachVolume/dt </dervname>
+      <dervname> dCarboColonVolume/dt </dervname>
+      <errorlim> 10 </errorlim>
+    </diffeq>
+    <diffeq>
+      <name> FatColonVolume </name>
+      <integralname> FatColonVolume </integralname>
+      <initialval> 0.0 </initialval>
+      <dervname> dFatColonVolume/dt </dervname>
+      <errorlim> 10 </errorlim>
+    </diffeq> 
+    <diffeq>
+      <name> ProteinColonVolume </name>
+      <integralname> ProteinColonVolume </integralname>
+      <initialval> 0.0 </initialval>
+      <dervname> dProteinColonVolume/dt </dervname>
+      <errorlim> 10 </errorlim>
+    </diffeq> 
+      <diffeq>
+      <name> FibreColonVolume </name>
+      <integralname> FibreColonVolume </integralname>
+      <initialval> 0.0 </initialval>
+      <dervname> dFibreColonVolume/dt </dervname>
       <errorlim> 10 </errorlim>
     </diffeq>
 
       <diffeq>
-      <name> WaterStomachVolume </name>
-      <integralname> WaterStomachVolume </integralname>
+      <name> WaterColonVolume </name>
+      <integralname> WaterColonVolume </integralname>
       <initialval> 0.0 </initialval>
-      <dervname> dWaterStomachVolume/dt </dervname>
+      <dervname> dWaterColonVolume/dt </dervname>
       <errorlim> 10 </errorlim>
     </diffeq>
 
@@ -42,23 +65,53 @@
   <block><name> Dervs </name>
 
     <def>
-      <name> DietInflowRate </name>
-      <val> DietIntakeNutrition.Total_G/Min </val>
+      <name> CarboInflowRate </name>
+      <val> GILumenCarbohydrates.Absorption </val>
+    </def>
+
+    <def>
+      <name> CarboOutflowRate </name>
+      <val> KFood * CarboColonVolume </val>
+    </def>
+
+   <def>
+      <name> ProteinInflowRate </name>
+      <val> GILumenProtein.AbsorptionDerv </val>
+    </def>
+
+    <def>
+      <name> ProteinOutflowRate </name>
+      <val> KFood * ProteinColonVolume </val>
+    </def> 
+    
+    <def>
+      <name> FatInflowRate </name>
+      <val> GILumenFat.AbsorptionDerv </val>
+    </def>
+
+    <def>
+      <name> FatOutflowRate </name>
+      <val> KFood * FatColonVolume </val>
+    </def>
+
+    <def>
+      <name> FibreInflowRate </name>
+      <val> KFood * Small-Intestine.FibreIntestineVolume </val>
+    </def>
+
+    <def>
+      <name> FibreOutflowRate </name>
+      <val> KFood * FibreColonVolume </val>
     </def>
 
     <def>
         <name> WaterInflowRate </name>
-        <val> DietIntakeH2O.Rate(mL/Min) </val>
+        <val> KWater * Small-Intestine.WaterIntestineVolume </val>
     </def>
       
     <def>
-      <name> DietOutflowRate </name>
-      <val> KFood * DietStomachVolume </val>
-    </def>
-
-    <def>
       <name> WaterOutflowRate </name>
-      <val> KWater * WaterStomachVolume </val>
+      <val> KWater * WaterColonVolume </val>
     </def>
 
     <def>
@@ -72,13 +125,13 @@
     </def>
 
     <def>
-        <name> StomachVolume </name>
-        <val> DietStomachVolume + WaterStomachVolume </val>
+        <name> ColonVolume </name>
+        <val> CarboStomachVolume + ProteinColonVolume + FatColonVolume + FibreColonVolume + WaterColonVolume </val>
     </def>
 
   </block>
 
-   <block><name> Wrapup </name>
+   <block><name> WrapUp </name>
 
      <if>
         <test> DietStomachVolume LT 0 </test>

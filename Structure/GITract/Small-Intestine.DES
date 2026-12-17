@@ -1,7 +1,7 @@
 
 <!-- Boaz's BIOC32 project-->
 
-<structure><name> Stomach </name>
+<structure><name> Small-Intestine </name>
 
 <variables>
 
@@ -10,11 +10,13 @@
     <var><name> FatInflowRate </name><val> 0 </val></var>
     <var><name> FibreInflowRate </name><val> 0 </val></var>
     <var><name> WaterInflowRate </name><val> 0 </val></var>
+
     <var><name> CarboOutflowRate </name><val> 0 </val></var>
     <var><name> ProteinOutflowRate </name><val> 0 </val></var>
     <var><name> FatOutflowRate </name><val> 0 </val></var>
     <var><name> FibreOutflowRate </name><val> 0 </val></var>
     <var><name> WaterOutflowRate </name><val> 0 </val></var>
+
     <var><name> IntestineVolume </name><val> 0 </val></var>
     <var><name> KFood </name><val> 0.02 </val></var>
     <var><name> KWater </name><val> 0.05 </val></var>
@@ -53,14 +55,14 @@
       <dervname> dFibreIntestineVolume/dt </dervname>
       <errorlim> 10 </errorlim>
     </diffeq>
-
-      <diffeq>
+   <diffeq>
       <name> WaterIntestineVolume </name>
       <integralname> WaterIntestineVolume </integralname>
       <initialval> 0.0 </initialval>
       <dervname> dWaterIntestineVolume/dt </dervname>
       <errorlim> 10 </errorlim>
-    </diffeq>
+    </diffeq> 
+  
 
 </equations>
 
@@ -68,117 +70,117 @@
 
   <block><name> Dervs </name>
 
-  <def>
+    <def>
       <name> CarboInflowRate </name>
-      <val> STOMACHOUTLFOW**IntakeNutrition.Carbo_mG/Min </val>
+      <val> KFood * Stomach.CarboStomachVolume </val>
     </def>
     <def>
       <name> CarboOutflowRate </name>
-      <val> GILumenCarbohydrates.Absorption </val> !!!!!!!!!***
+      <val> GILumenCarbohydrates.Absorption </val> 
     </def>
 
     <def>
       <name> ProteinInflowRate </name>
-      <val> DietIntakeNutrition.Protein_mG/Min </val>
+      <val> KFood * Stomach.ProteinStomachVolume </val>
     </def>
-    <def>
+     <def>
       <name> ProteinOutflowRate </name>
-      <val> KFood * ProteinStomachVolume </val>
+      <val> GILumenProtein.AbsorptionDerv </val>
     </def>
 
     <def>
       <name> FatInflowRate </name>
-      <val> DietIntakeNutrition.Fat_mG/Min </val>
+      <val> KFood * Stomach.FatStomachVolume </val>
     </def>
       
     <def>
       <name> FatOutflowRate </name>
-      <val> KFood * FatStomachVolume </val>
+      <val> GILumenFat.AbsorptionDerv </val>
     </def> 
 
     <def>
       <name> FibreInflowRate </name>
-      <val> DietIntakeNutrition.Fibre_mG/Min </val>
+      <val> KFood * Stomach.FibreStomachVolume </val>
     </def>
       
     <def>
       <name> FibreOutflowRate </name>
-      <val> KFood * FibreStomachVolume </val>
+      <val> KFood * FibreIntestineVolume </val>
     </def>
 
 
      <def>
         <name> WaterInflowRate </name>
-        <val> DietIntakeH2O.Rate(mL/Min) </val>
+        <val> KWater * Stomach.WaterStomachVolume </val>
     </def>
 
     <def>
       <name> WaterOutflowRate </name>
-      <val> KWater * WaterStomachVolume </val>
+      <val> KWater * WaterIntestineVolume </val>
     </def>
 
     <def>
-      <name> dCarboStomachVolume/dt </name>
+      <name> dCarboIntestineVolume/dt </name>
       <val> CarboInflowRate - CarboOutflowRate </val>
     </def>
-    <def>
-      <name> dProteinStomachVolume/dt </name>
+   <def>
+      <name> dProteinIntestineVolume/dt </name>
       <val> ProteinInflowRate - ProteinOutflowRate </val>
-    </def>
+    </def> 
     <def>
-      <name> dFatStomachVolume/dt </name>
+      <name> dFatIntestineVolume/dt </name>
       <val> FatInflowRate - FatOutflowRate </val>
     </def>
     <def>
-      <name> dFibreStomachVolume/dt </name>
+      <name> dFibreIntestineVolume/dt </name>
       <val> FibreInflowRate - FibreOutflowRate </val>
     </def>
 
     <def>
-      <name> dWaterStomachVolume/dt </name>
-      <val> WaterInflowRate - WaterOutflowRate </val>
-    </def>
+      <name> dWaterIntestineVolume/dt </name>
+      <val>  WaterInflowRate - WaterOutflowRate </val>
+    </def> 
 
     <def>
-        <name> StomachVolume </name>
-        <val> CarboStomachVolume + ProteinStomachVolume + FatStomachVolume + FibreStomachVolume + WaterStomachVolume </val>
+        <name> IntestineVolume </name>
+        <val> CarboIntestineVolume + FatIntestineVolume + ProteinIntestineVolume + FibreIntestineVolume + WaterIntestineVolume </val>
     </def>
     
 
   </block>
 
-   <block><name> Wrapup </name>
+   <block><name> WrapUp </name>
 
      <if>
-        <test> CarboStomachVolume LT 0 </test>
+        <test> CarboIntestineVolume LT 0 </test>
         <true>
-          <def><name> CarboStomachVolume </name><val> 0 </val></def>
+          <def><name> CarboIntestineVolume </name><val> 0 </val></def>
         </true>
       </if>
 
       <if>
-        <test> ProteinStomachVolume LT 0 </test>
+        <test> ProteinIntestineVolume LT 0 </test>
         <true>
-          <def><name> ProteinStomachVolume </name><val> 0 </val></def>
+          <def><name> ProteinIntestineVolume </name><val> 0 </val></def>
         </true>
       </if> 
       <if>
-        <test> FatStomachVolume LT 0 </test>
+        <test> FatIntestineVolume LT 0 </test>
         <true>
-          <def><name> FatStomachVolume </name><val> 0 </val></def>
+          <def><name> FatIntestineVolume </name><val> 0 </val></def>
         </true>
       </if> 
       <if>
-        <test> FibreStomachVolume LT 0 </test>
+        <test> FibreIntestineVolume LT 0 </test>
         <true>
-          <def><name> FibreStomachVolume </name><val> 0 </val></def>
+          <def><name> FibreIntestineVolume </name><val> 0 </val></def>
         </true>
       </if>
 
       <if>
-        <test> WaterStomachVolume LT 0 </test>
+        <test> WaterIntestineVolume LT 0 </test>
         <true>
-          <def><name> WaterStomachVolume </name><val> 0 </val></def>
+          <def><name> WaterIntestineVolume </name><val> 0 </val></def>
         </true>
       </if>
   </block>

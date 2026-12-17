@@ -106,7 +106,6 @@
       <val> KFood * FibreStomachVolume </val>
     </def>
 
-
      <def>
         <name> WaterInflowRate </name>
         <val> DietIntakeH2O.Rate(mL/Min) </val>

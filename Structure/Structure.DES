@@ -839,6 +839,7 @@ By : University of Mississippi Medical Center
   <call> Menstruation.Dervs </call>
   <call> Uterus-Menstruation.Dervs </call>
   <call> Stomach.Dervs </call>
+  <call> Small-Intestine.Dervs </call>
   <!-- <call> Rectum.Dervs </call> -->
   <call> Fetus.Dervs </call>
   
@@ -898,7 +899,8 @@ By : University of Mississippi Medical Center
   <call> RespiratoryMuscle-Energy.Wrapup </call>
   <call> Osmoles.Wrapup </call>
   <call> Trauma.Wrapup </call>
-  <call> Stomach.Wrapup </call>
+  <call> Stomach.Wrapup </call> 
+  <call> Small-Intestine.WrapUp </call>
   <!-- <call> Rectum.Wrapup </call> -->
   <if>
     <test> Sex.IsFemale </test>

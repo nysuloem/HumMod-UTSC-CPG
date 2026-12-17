@@ -25,8 +25,8 @@ Schema : DES V1.0
 <?include GITract-Vasculature.DES ?>
 
 <?include Stomach.DES ?>
-<!-- <?include Small-Intestine.DES ?>
-<?include Colon.DES ?>
+<?include Small-Intestine.DES ?>
+<!--<?include Colon.DES ?>
 <?include Rectum.DES ?> -->
 
 End
