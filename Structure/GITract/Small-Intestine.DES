@@ -1,5 +1,4 @@
 
-<!-- Boaz's BIOC32 project-->
 
 <structure><name> Small-Intestine </name>
 
@@ -69,14 +68,20 @@
 <definitions>
 
   <block><name> Dervs </name>
-
+   
+    <!-- absorption of nutrients is modelled in GILumenFood, where a "Leftover"
+    value is computed for each nutrient within^. That leftover is what moves 
+    through the GI tract. Leftover is the outflow of the intestine and what we 
+    expect to see in the colon/rectum -->
+    
     <def>
       <name> CarboInflowRate </name>
       <val> KFood * Stomach.CarboStomachVolume </val>
     </def>
+
     <def>
       <name> CarboOutflowRate </name>
-      <val> GILumenCarbohydrates.Absorption </val> 
+      <val> GILumenCarbohydrates.Leftover </val> 
     </def>
 
     <def>
@@ -85,7 +90,7 @@
     </def>
      <def>
       <name> ProteinOutflowRate </name>
-      <val> GILumenProtein.AbsorptionDerv </val>
+      <val> GILumenProtein.Leftover </val>
     </def>
 
     <def>
@@ -95,7 +100,7 @@
       
     <def>
       <name> FatOutflowRate </name>
-      <val> GILumenFat.AbsorptionDerv </val>
+      <val> GILumenFat.Leftover </val>
     </def> 
 
     <def>
@@ -121,19 +126,19 @@
 
     <def>
       <name> dCarboIntestineVolume/dt </name>
-      <val> CarboInflowRate - CarboOutflowRate </val>
+      <val> Stomach.CarboOutflowRate - Stomach.CarboInflowRate </val>
     </def>
    <def>
       <name> dProteinIntestineVolume/dt </name>
-      <val> ProteinInflowRate - ProteinOutflowRate </val>
+      <val> Stomach.ProteinOutflowRate - Stomach.ProteinInflowRate </val>
     </def> 
     <def>
       <name> dFatIntestineVolume/dt </name>
-      <val> FatInflowRate - FatOutflowRate </val>
+      <val> Stomach.FatOutflowRate - Stomach.FatInflowRate </val>
     </def>
     <def>
       <name> dFibreIntestineVolume/dt </name>
-      <val> FibreInflowRate - FibreOutflowRate </val>
+      <val> Stomach.FibreOutflowRate - Stomach.FibreInflowRate </val>
     </def>
 
     <def>

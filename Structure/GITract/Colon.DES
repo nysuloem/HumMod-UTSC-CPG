@@ -5,10 +5,16 @@
 
 <variables>
 
-    <var><name> DietInflowRate </name><val> 0 </val></var>
+    <var><name> CarboInflowRate </name><val> 0 </val></var>
+    <var><name> ProteinInflowRate </name><val> 0 </val></var>
+    <var><name> FatInflowRate </name><val> 0 </val></var>
+    <var><name> FibreInflowRate </name><val> 0 </val></var>
     <var><name> WaterInflowRate </name><val> 0 </val></var>
 
-    <var><name> DietOutflowRate </name><val> 0 </val></var>
+    <var><name> CarboOutflowRate </name><val> 0 </val></var>
+    <var><name> ProteinOutflowRate </name><val> 0 </val></var>
+    <var><name> FatOutflowRate </name><val> 0 </val></var>
+    <var><name> FibreOutflowRate </name><val> 0 </val></var>
     <var><name> WaterOutflowRate </name><val> 0 </val></var>
 
     <var><name> ColonVolume </name><val> 0 </val></var>
@@ -29,6 +35,13 @@
       <errorlim> 10 </errorlim>
     </diffeq>
     <diffeq>
+      <name> ProteinColonVolume </name>
+      <integralname> ProteinColonVolume </integralname>
+      <initialval> 0.0 </initialval>
+      <dervname> dProteinColonVolume/dt </dervname>
+      <errorlim> 10 </errorlim>
+    </diffeq> 
+    <diffeq>
       <name> FatColonVolume </name>
       <integralname> FatColonVolume </integralname>
       <initialval> 0.0 </initialval>
@@ -36,21 +49,13 @@
       <errorlim> 10 </errorlim>
     </diffeq> 
     <diffeq>
-      <name> ProteinColonVolume </name>
-      <integralname> ProteinColonVolume </integralname>
-      <initialval> 0.0 </initialval>
-      <dervname> dProteinColonVolume/dt </dervname>
-      <errorlim> 10 </errorlim>
-    </diffeq> 
-      <diffeq>
       <name> FibreColonVolume </name>
       <integralname> FibreColonVolume </integralname>
       <initialval> 0.0 </initialval>
       <dervname> dFibreColonVolume/dt </dervname>
       <errorlim> 10 </errorlim>
     </diffeq>
-
-      <diffeq>
+    <diffeq>
       <name> WaterColonVolume </name>
       <integralname> WaterColonVolume </integralname>
       <initialval> 0.0 </initialval>
@@ -66,7 +71,7 @@
 
     <def>
       <name> CarboInflowRate </name>
-      <val> GILumenCarbohydrates.Absorption </val>
+      <val> GILumenCarbohydrates.Leftover </val>
     </def>
 
     <def>
@@ -76,7 +81,7 @@
 
    <def>
       <name> ProteinInflowRate </name>
-      <val> GILumenProtein.AbsorptionDerv </val>
+      <val> GILumenProtein.Leftover </val>
     </def>
 
     <def>
@@ -86,7 +91,7 @@
     
     <def>
       <name> FatInflowRate </name>
-      <val> GILumenFat.AbsorptionDerv </val>
+      <val> GILumenFat.Leftover </val>
     </def>
 
     <def>
@@ -109,24 +114,31 @@
         <val> KWater * Small-Intestine.WaterIntestineVolume </val>
     </def>
       
+   <def>
+      <name> dCarboColonVolume/dt </name>
+      <val> CarboInflowRate - CarboOutflowRate </val>
+    </def>
+   <def>
+      <name> dProteinColonVolume/dt </name>
+      <val> ProteinInflowRate - ProteinOutflowRate </val>
+    </def> 
     <def>
-      <name> WaterOutflowRate </name>
-      <val> KWater * WaterColonVolume </val>
+      <name> dFatColonVolume/dt </name>
+      <val> FatInflowRate - FatOutflowRate </val>
+    </def>
+    <def>
+      <name> dFibreColonVolume/dt </name>
+      <val> FibreInflowRate - FibreOutflowRate </val>
     </def>
 
     <def>
-      <name> dDietStomachVolume/dt </name>
-      <val> DietInflowRate - DietOutflowRate </val>
-    </def>
-
-    <def>
-      <name> dWaterStomachVolume/dt </name>
-      <val> WaterInflowRate - WaterOutflowRate </val>
-    </def>
+      <name> dWaterColonVolume/dt </name>
+      <val>  WaterInflowRate - WaterOutflowRate </val>
+    </def> 
 
     <def>
         <name> ColonVolume </name>
-        <val> CarboStomachVolume + ProteinColonVolume + FatColonVolume + FibreColonVolume + WaterColonVolume </val>
+        <val> CarboColonVolume + ProteinColonVolume + FatColonVolume + FibreColonVolume + WaterColonVolume </val>
     </def>
 
   </block>
@@ -134,16 +146,35 @@
    <block><name> WrapUp </name>
 
      <if>
-        <test> DietStomachVolume LT 0 </test>
+        <test> CarboColonVolume LT 0 </test>
         <true>
-          <def><name> DietStomachVolume </name><val> 0 </val></def>
+          <def><name> CarboColonVolume </name><val> 0 </val></def>
         </true>
       </if>
 
       <if>
-        <test> WaterStomachVolume LT 0 </test>
+        <test> ProteinColonVolume LT 0 </test>
         <true>
-          <def><name> WaterStomachVolume </name><val> 0 </val></def>
+          <def><name> ProteinColonVolume </name><val> 0 </val></def>
+        </true>
+      </if> 
+      <if>
+        <test> FatColonVolume LT 0 </test>
+        <true>
+          <def><name> FatColonVolume </name><val> 0 </val></def>
+        </true>
+      </if> 
+      <if>
+        <test> FibreColonVolume LT 0 </test>
+        <true>
+          <def><name> FibreColonVolume </name><val> 0 </val></def>
+        </true>
+      </if>
+
+      <if>
+        <test> WaterColonVolume LT 0 </test>
+        <true>
+          <def><name> WaterColonVolume </name><val> 0 </val></def>
         </true>
       </if>
   </block>

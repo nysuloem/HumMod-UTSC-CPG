@@ -10,11 +10,13 @@
     <var><name> FatInflowRate </name><val> 0 </val></var>
     <var><name> FibreInflowRate </name><val> 0 </val></var>
     <var><name> WaterInflowRate </name><val> 0 </val></var>
+
     <var><name> CarboOutflowRate </name><val> 0 </val></var>
     <var><name> ProteinOutflowRate </name><val> 0 </val></var>
     <var><name> FatOutflowRate </name><val> 0 </val></var>
     <var><name> FibreOutflowRate </name><val> 0 </val></var>
     <var><name> WaterOutflowRate </name><val> 0 </val></var>
+
     <var><name> StomachVolume </name><val> 0 </val></var>
     <var><name> KFood </name><val> 0.02 </val></var>
     <var><name> KWater </name><val> 0.05 </val></var>
@@ -53,8 +55,7 @@
       <dervname> dFibreStomachVolume/dt </dervname>
       <errorlim> 10 </errorlim>
     </diffeq>
-
-      <diffeq>
+    <diffeq>
       <name> WaterStomachVolume </name>
       <integralname> WaterStomachVolume </integralname>
       <initialval> 0.0 </initialval>
@@ -72,6 +73,7 @@
       <name> CarboInflowRate </name>
       <val> DietIntakeNutrition.Carbo_mG/Min </val>
     </def>
+    
     <def>
       <name> CarboOutflowRate </name>
       <val> KFood * CarboStomachVolume </val>

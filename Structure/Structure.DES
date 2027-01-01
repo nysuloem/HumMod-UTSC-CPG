@@ -840,6 +840,7 @@ By : University of Mississippi Medical Center
   <call> Uterus-Menstruation.Dervs </call>
   <call> Stomach.Dervs </call>
   <call> Small-Intestine.Dervs </call>
+  <call> Colon.Dervs </call>
   <!-- <call> Rectum.Dervs </call> -->
   <call> Fetus.Dervs </call>
   
@@ -901,6 +902,7 @@ By : University of Mississippi Medical Center
   <call> Trauma.Wrapup </call>
   <call> Stomach.Wrapup </call> 
   <call> Small-Intestine.WrapUp </call>
+  <call> Colon.WrapUp </call>
   <!-- <call> Rectum.Wrapup </call> -->
   <if>
     <test> Sex.IsFemale </test>
